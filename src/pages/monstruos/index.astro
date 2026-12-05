@@ -1,0 +1,216 @@
+---
+import Base from '../../layouts/Base.astro';
+import TarjetaMonstruo from '../../components/TarjetaMonstruo.astro';
+import EstadoVacio from '../../components/EstadoVacio.astro';
+import EstadoError from '../../components/EstadoError.astro';
+import { MONSTRUOS, TIPOS, ELEMENTOS, FORMAS, ETIQUETAS_FORMA, RESUMEN } from '../../lib/datos';
+import { GLIFOS, NOMBRES_ELEMENTO } from '../../lib/glifos';
+
+const primeraPagina = MONSTRUOS.slice(0, 24);
+---
+
+<Base
+  titulo="Catálogo de criaturas · Bestiario de Cazadores"
+  descripcion="Explora las 112 criaturas de Monster Hunter Rise y Sunbreak con búsqueda instantánea, filtros cruzados por tipo, elemento, tamaño, juego y forma, y orden por nivel de peligro."
+>
+  <section class="mx-auto max-w-7xl px-4 pb-20 pt-12 sm:px-6 lg:px-8 lg:pb-24 lg:pt-16">
+    <header class="max-w-3xl">
+      <p class="rotulo flex items-center gap-3">
+        <span class="h-px w-8 bg-brasa-500/70"></span>
+        Catálogo
+      </p>
+      <h1 class="mt-5 font-display text-4xl leading-tight text-niebla-100 sm:text-5xl">
+        {RESUMEN.total} criaturas, un solo índice
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-niebla-400">
+        Filtra por elemento, tipo, tamaño, juego o forma. Los filtros se combinan entre sí y se reflejan en la
+        URL, así que cualquier vista se puede compartir o guardar.
+      </p>
+    </header>
+
+    <div class="mt-10 grid gap-8 lg:grid-cols-[17.5rem_1fr] lg:gap-10">
+      {/* ── Panel de filtros ───────────────────────────────────── */}
+      <aside>
+        <button
+          id="toggle-filtros"
+          type="button"
+          aria-expanded="false"
+          aria-controls="panel-filtros"
+          class="btn-contorno w-full justify-between lg:hidden"
+        >
+          <span>Filtros y búsqueda</span>
+          <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16M7 12h10M10 17h4" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <div id="panel-filtros" class="mt-4 hidden lg:mt-0 lg:block">
+          <form id="filtros" class="panel sticky top-24 space-y-6 p-5" role="search">
+            <div>
+              <label class="campo-etiqueta" for="q">Buscar</label>
+              <input
+                id="q"
+                name="q"
+                type="search"
+                class="campo"
+                placeholder="Rathalos, Dragón anciano…"
+                autocomplete="off"
+              />
+            </div>
+
+            <fieldset>
+              <legend class="campo-etiqueta">Debilidad elemental</legend>
+              <div class="flex flex-wrap gap-2">
+                {
+                  ELEMENTOS.map((elemento) => (
+                    <label class="cursor-pointer">
+                      <input type="checkbox" name="elemento" value={elemento} class="peer sr-only" />
+                      <span
+                        class={[
+                          'chip hover:border-brasa-600',
+                          'peer-checked:border-brasa-500/70 peer-checked:bg-brasa-500/12 peer-checked:text-brasa-200',
+                          'peer-focus-visible:ring-2 peer-focus-visible:ring-brasa-400',
+                        ].join(' ')}
+                      >
+                        <svg viewBox="0 0 24 24" class="size-3.5" fill="currentColor" aria-hidden="true">
+                          <path d={GLIFOS[elemento]} />
+                        </svg>
+                        {NOMBRES_ELEMENTO[elemento]}
+                      </span>
+                    </label>
+                  ))
+                }
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend class="campo-etiqueta">Tamaño</legend>
+              <div class="flex flex-wrap gap-2">
+                {
+                  ['grande', 'pequeno'].map((tamano) => (
+                    <label class="cursor-pointer">
+                      <input type="radio" name="tamano" value={tamano} class="peer sr-only" />
+                      <span
+                        class={[
+                          'chip hover:border-brasa-600',
+                          'peer-checked:border-brasa-500/70 peer-checked:bg-brasa-500/12 peer-checked:text-brasa-200',
+                          'peer-focus-visible:ring-2 peer-focus-visible:ring-brasa-400',
+                        ].join(' ')}
+                      >
+                        {tamano === 'grande' ? 'Grande' : 'Pequeño'}
+                      </span>
+                    </label>
+                  ))
+                }
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend class="campo-etiqueta">Juego</legend>
+              <div class="flex flex-wrap gap-2">
+                {
+                  [
+                    { valor: 'rise', etiqueta: 'Rise' },
+                    { valor: 'sunbreak', etiqueta: 'Sunbreak' },
+                  ].map((juego) => (
+                    <label class="cursor-pointer">
+                      <input type="radio" name="juego" value={juego.valor} class="peer sr-only" />
+                      <span
+                        class={[
+                          'chip hover:border-brasa-600',
+                          'peer-checked:border-brasa-500/70 peer-checked:bg-brasa-500/12 peer-checked:text-brasa-200',
+                          'peer-focus-visible:ring-2 peer-focus-visible:ring-brasa-400',
+                        ].join(' ')}
+                      >
+                        {juego.etiqueta}
+                      </span>
+                    </label>
+                  ))
+                }
+              </div>
+            </fieldset>
+
+            <div>
+              <label class="campo-etiqueta" for="tipo">Tipo</label>
+              <select id="tipo" name="tipo" class="campo">
+                <option value="">Todos los tipos</option>
+                {TIPOS.map((tipo) => <option value={tipo}>{tipo}</option>)}
+              </select>
+            </div>
+
+            <div>
+              <label class="campo-etiqueta" for="forma">Forma</label>
+              <select id="forma" name="forma" class="campo">
+                <option value="">Todas las formas</option>
+                {FORMAS.map((forma) => <option value={forma}>{ETIQUETAS_FORMA[forma]}</option>)}
+              </select>
+            </div>
+
+            <div>
+              <label class="campo-etiqueta" for="orden">Ordenar por</label>
+              <select id="orden" name="orden" class="campo">
+                <option value="nombre">Nombre</option>
+                <option value="peligro">Nivel de peligro</option>
+                <option value="tipo">Tipo</option>
+                <option value="familia">Linaje</option>
+              </select>
+            </div>
+
+            <button id="limpiar-filtros" type="button" class="btn-fantasma w-full border border-noche-700">
+              Limpiar filtros
+            </button>
+          </form>
+        </div>
+      </aside>
+
+      {/* ── Resultados ──────────────────────────────────────────── */}
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <p id="contador" class="text-sm text-niebla-400">
+            Mostrando <strong class="text-niebla-100">{primeraPagina.length}</strong> de
+            <strong class="text-niebla-100">{RESUMEN.total}</strong> criaturas
+          </p>
+          <span id="cargando" class="hidden items-center gap-2 text-xs uppercase tracking-[0.16em] text-niebla-500">
+            <span class="size-3 animate-spin rounded-full border border-brasa-400 border-t-transparent"></span>
+            Consultando API
+          </span>
+        </div>
+
+        <div id="estado-error" class="mt-5 hidden">
+          <EstadoError
+            titulo="No se pudo consultar /api/catalogo.json"
+            texto="La lista renderizada por el servidor sigue disponible. Reintenta para volver a filtrar en el navegador."
+          >
+            <button id="reintentar" type="button" class="btn-contorno">Reintentar</button>
+          </EstadoError>
+        </div>
+
+        <div id="estado-vacio" class="mt-5 hidden">
+          <EstadoVacio
+            titulo="Ninguna criatura coincide con los filtros"
+            texto="Prueba con menos restricciones: por ejemplo, quita el tipo o el tamaño y mantén solo el elemento."
+          />
+        </div>
+
+        <div id="resultados" class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {primeraPagina.map((monstruo) => <TarjetaMonstruo monstruo={monstruo} />)}
+        </div>
+
+        <div id="paginacion" class="mt-10 flex flex-wrap items-center justify-center gap-2"></div>
+
+        <noscript>
+          <p class="mt-8 rounded-panel border border-dashed border-noche-700 px-5 py-4 text-center text-sm text-niebla-500">
+            Activa JavaScript para filtrar y paginar el catálogo, o descarga los datos completos en
+            <a class="enlace-brasa" href="/api/catalogo.json">/api/catalogo.json</a>.
+          </p>
+        </noscript>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { iniciarCatalogo } from '../../scripts/catalogo';
+
+  iniciarCatalogo();
+</script>
