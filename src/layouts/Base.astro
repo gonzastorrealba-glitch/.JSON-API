@@ -1,0 +1,57 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/geist';
+import '../styles/global.css';
+import Navegacion from '../components/Navegacion.astro';
+import PieDePagina from '../components/PieDePagina.astro';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  imagen?: string;
+}
+
+const { titulo, descripcion, imagen = '/og-cover.svg' } = Astro.props;
+const url = Astro.url.href;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="theme-color" content="#0c0d12" />
+    <meta name="generator" content={Astro.generator} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:image" content={new URL(imagen, Astro.url).href} />
+    <meta property="og:url" content={url} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titulo} />
+    <meta name="twitter:description" content={descripcion} />
+  </head>
+  <body class="min-h-dvh overflow-x-clip">
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-brasa-500 focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-noche-950"
+    >
+      Saltar al contenido principal
+    </a>
+
+    <div class="pointer-events-none fixed inset-x-0 top-0 z-[60] h-px bg-linear-to-r from-transparent via-brasa-500/60 to-transparent">
+    </div>
+
+    <Navegacion />
+
+    <main id="contenido" class="relative">
+      <slot />
+    </main>
+
+    <PieDePagina />
+  </body>
+</html>

@@ -1,0 +1,20 @@
+---
+interface Props {
+  indice: string;
+  titulo: string;
+  texto?: string;
+  centrado?: boolean;
+}
+
+const { indice, titulo, texto, centrado = false } = Astro.props;
+---
+
+<header class={['flex flex-col gap-3', centrado ? 'items-center text-center' : ''].join(' ')}>
+  <span class="rotulo flex items-center gap-3">
+    <span class="h-px w-8 bg-brasa-500/70"></span>
+    {indice}
+  </span>
+  <h2 class="font-display text-3xl leading-tight text-niebla-100 sm:text-4xl">{titulo}</h2>
+  {texto && <p class={['max-w-2xl text-sm leading-relaxed text-niebla-400', centrado ? 'mx-auto' : ''].join(' ')}>{texto}</p>}
+  <slot />
+</header>

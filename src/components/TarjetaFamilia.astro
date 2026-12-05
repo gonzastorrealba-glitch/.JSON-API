@@ -1,0 +1,55 @@
+---
+import type { Familia } from '../lib/datos';
+import Sigilo from './Sigilo.astro';
+import InsigniaElemento from './InsigniaElemento.astro';
+
+interface Props {
+  familia: Familia;
+}
+
+const { familia } = Astro.props;
+---
+
+<a
+  href={'/familias/' + familia.id}
+  data-nombre={familia.nombre
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()}
+  class="group panel panel-interactiva flex flex-col gap-4 p-5"
+>
+  <div class="flex items-center gap-3">
+    <span class="grid size-12 shrink-0 place-items-center rounded-xl border border-noche-700 bg-noche-850/70 text-niebla-500">
+      <Sigilo id={familia.id} elementos={familia.elementos} clase="size-10" />
+    </span>
+    <div class="min-w-0">
+      <h3 class="truncate font-display text-base text-niebla-100 transition-colors group-hover:text-brasa-200">
+        {familia.nombre}
+      </h3>
+      <p class="truncate text-[0.68rem] uppercase tracking-[0.16em] text-niebla-500">{familia.tipo}</p>
+    </div>
+  </div>
+
+  <dl class="grid grid-cols-3 gap-2 text-center">
+    <div class="rounded-lg border border-noche-800 bg-noche-925/60 py-2">
+      <dt class="rotulo text-[0.6rem]">Formas</dt>
+      <dd class="font-display text-lg text-niebla-100">{familia.formas.length}</dd>
+    </div>
+    <div class="rounded-lg border border-noche-800 bg-noche-925/60 py-2">
+      <dt class="rotulo text-[0.6rem]">Peligro</dt>
+      <dd class="font-display text-lg text-niebla-100">{familia.peligroMax || '—'}</dd>
+    </div>
+    <div class="rounded-lg border border-noche-800 bg-noche-925/60 py-2">
+      <dt class="rotulo text-[0.6rem]">Juego</dt>
+      <dd class="font-display text-lg text-niebla-100">{familia.juego === 'rise' ? 'R' : 'S'}</dd>
+    </div>
+  </dl>
+
+  <div class="mt-auto flex flex-wrap items-center gap-1.5">
+    {familia.elementos.length > 0 ? (
+      familia.elementos.map((elemento) => <InsigniaElemento elemento={elemento} compacta />)
+    ) : (
+      <span class="text-[0.68rem] uppercase tracking-[0.16em] text-niebla-500">Sin elementos</span>
+    )}
+  </div>
+</a>

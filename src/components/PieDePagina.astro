@@ -1,0 +1,56 @@
+---
+import { FUENTES, RESUMEN, VERSION_JUEGO } from '../lib/datos';
+---
+
+<footer class="relative mt-24 border-t border-noche-800/80 bg-noche-925/60">
+  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <p class="rotulo">Bestiario de Cazadores</p>
+        <p class="mt-3 max-w-sm text-sm leading-relaxed text-niebla-400">
+          Código abierto para consultar {RESUMEN.total} criaturas de Monster Hunter Rise y Sunbreak: debilidades
+          elementales, hitboxes por parte y linajes completos.
+        </p>
+        <p class="mt-5 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-niebla-600">
+          Datos v{VERSION_JUEGO} · {RESUMEN.total} monstruos · {RESUMEN.familias} linajes
+        </p>
+      </div>
+
+      <div class="md:col-span-3">
+        <p class="rotulo">Secciones</p>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li><a class="text-niebla-400 transition-colors hover:text-brasa-300" href="/monstruos">Catálogo</a></li>
+          <li><a class="text-niebla-400 transition-colors hover:text-brasa-300" href="/familias">Linajes</a></li>
+          <li><a class="text-niebla-400 transition-colors hover:text-brasa-300" href="/zonas">Análisis de hitboxes</a></li>
+          <li><a class="text-niebla-400 transition-colors hover:text-brasa-300" href="/guía">Guía y API</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-4">
+        <p class="rotulo">Fuentes de datos</p>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {
+            FUENTES.map((fuente) => (
+              <li>
+                <a
+                  class="text-niebla-400 transition-colors hover:text-brasa-300"
+                  href={fuente.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {fuente.nombre}
+                </a>
+                <span class="block text-[0.72rem] text-niebla-600">{fuente.datos}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col gap-3 border-t border-noche-800/80 pt-6 text-[0.72rem] text-niebla-600 sm:flex-row sm:items-center sm:justify-between">
+      <p>Proyecto fan no oficial. Monster Hunter Rise y Sunbreak pertenecen a Capcom Co., Ltd.</p>
+      <p class="font-mono uppercase tracking-[0.16em]">Astro · Tailwind CSS v4.3 · MIT</p>
+    </div>
+  </div>
+</footer>

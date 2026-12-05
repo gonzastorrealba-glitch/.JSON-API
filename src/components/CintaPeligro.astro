@@ -1,0 +1,39 @@
+---
+/**
+ * Nivel de peligro (1-10 en el catálogo; null cuando la fuente no lo define).
+ */
+interface Props {
+  peligro: number | null;
+  etiqueta?: boolean;
+}
+
+const { peligro, etiqueta = true } = Astro.props;
+const nivel = peligro ?? 0;
+
+function colorPip(indice: number): string {
+  if (indice >= nivel) return 'bg-noche-700/70';
+  if (nivel >= 9) return 'bg-brasa-500';
+  if (nivel >= 7) return 'bg-brasa-400';
+  if (nivel >= 4) return 'bg-brasa-400/70';
+  return 'bg-jade/70';
+}
+---
+
+<div class="flex items-center gap-2">
+  <div
+    class="flex items-center gap-0.5"
+    role="img"
+    aria-label={peligro ? 'Nivel de peligro ' + nivel + ' de 10' : 'Nivel de peligro no registrado'}
+  >
+    {Array.from({ length: 10 }, (_, indice) => (
+      <span class={['h-3 w-1.5 rounded-[1px]', colorPip(indice)].join(' ')} />
+    ))}
+  </div>
+  {
+    etiqueta && (
+      <span class="font-mono text-[0.68rem] tracking-wider text-niebla-500">
+        {peligro ? 'PEL ' + String(nivel).padStart(2, '0') : 'SIN NIVEL'}
+      </span>
+    )
+  }
+</div>

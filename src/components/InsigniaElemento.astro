@@ -1,0 +1,40 @@
+---
+import { GLIFOS, INSIGNIA_ELEMENTO, NOMBRES_ELEMENTO } from '../lib/glifos';
+import type { Elemento } from '../lib/datos';
+
+interface Props {
+  elemento: Elemento;
+  compacta?: boolean;
+  conEnlace?: boolean;
+}
+
+const { elemento, compacta = false, conEnlace = false } = Astro.props;
+
+
+
+const clases = INSIGNIA_ELEMENTO[elemento] ?? 'border-noche-600 bg-noche-800 text-niebla-300';
+const nombre = NOMBRES_ELEMENTO[elemento] ?? elemento;
+const glifo = GLIFOS[elemento] ?? GLIFOS.fuego;
+const tamanho = compacta ? 'px-2 py-0.5 text-[0.6rem]' : '';
+---
+
+{
+  conEnlace ? (
+    <a
+      href={'/monstruos?elemento=' + elemento}
+      class={['etiqueta transition hover:brightness-125', clases, tamanho].join(' ')}
+    >
+      <svg viewBox="0 0 24 24" class="size-3.5 shrink-0" fill="currentColor" aria-hidden="true">
+        <path d={glifo} />
+      </svg>
+      {nombre}
+    </a>
+  ) : (
+    <span class={['etiqueta', clases, tamanho].join(' ')}>
+      <svg viewBox="0 0 24 24" class="size-3.5 shrink-0" fill="currentColor" aria-hidden="true">
+        <path d={glifo} />
+      </svg>
+      {nombre}
+    </span>
+  )
+}

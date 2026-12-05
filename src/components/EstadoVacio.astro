@@ -1,0 +1,31 @@
+---
+interface Props {
+  titulo: string;
+  texto?: string;
+  accionTexto?: string;
+  accionHref?: string;
+}
+
+const { titulo, texto, accionTexto, accionHref } = Astro.props;
+---
+
+<div class="panel flex flex-col items-center gap-4 px-6 py-14 text-center">
+  <span class="grid size-14 place-items-center rounded-full border border-noche-700 bg-noche-850/70 text-niebla-500">
+    <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+    </svg>
+  </span>
+  <div class="space-y-1.5">
+    <h3 class="font-display text-xl text-niebla-100">{titulo}</h3>
+    {texto && <p class="mx-auto max-w-md text-sm text-niebla-400">{texto}</p>}
+  </div>
+  {
+    accionTexto && accionHref && (
+      <a href={accionHref} class="btn-contorno">
+        {accionTexto}
+      </a>
+    )
+  }
+  <slot />
+</div>

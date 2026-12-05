@@ -1,0 +1,16 @@
+---
+interface Props {
+  tono?: 'neutro' | 'brasa' | 'jade' | 'fantasma';
+}
+
+const { tono = 'neutro' } = Astro.props;
+
+const TONOS: Record<string, string> = {
+  neutro: 'border-noche-600 bg-noche-850/70 text-niebla-400',
+  brasa: 'border-brasa-700/70 bg-brasa-500/10 text-brasa-300',
+  jade: 'border-jade/35 bg-jade/10 text-jade',
+  fantasma: 'border-transparent bg-transparent text-niebla-500',
+};
+---
+
+<span class={['etiqueta', TONOS[tono] ?? TONOS.neutro].join(' ')}><slot /></span>

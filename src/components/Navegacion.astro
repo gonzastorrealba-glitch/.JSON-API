@@ -1,0 +1,91 @@
+---
+const RUTAS = [
+  { href: '/', label: 'Portada' },
+  { href: '/monstruos', label: 'Monstruos' },
+  { href: '/familias', label: 'Linajes' },
+  { href: '/zonas', label: 'Hitboxes' },
+  { href: '/guía', label: 'Guía y API' },
+];
+
+const actual = Astro.url.pathname;
+const esActivo = (href: string) => (href === '/' ? actual === '/' : actual.startsWith(href));
+---
+
+<header class="sticky top-0 z-50 border-b border-noche-800/80 bg-noche-950/80 backdrop-blur-xl">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+    <a href="/" class="group flex items-center gap-3">
+      <span
+        class="relative grid size-10 place-items-center overflow-hidden rounded-xl border border-brasa-700/60 bg-brasa-500/10 text-brasa-300"
+      >
+        <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M12 2.6 20 6v6.2c0 4.3-3.2 7.9-8 9.2-4.8-1.3-8-4.9-8-9.2V6z" stroke-linejoin="round" />
+          <path d="M12 8.4v7.2M9 11.4h6" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span class="leading-tight">
+        <span class="block font-display text-base text-niebla-100 transition-colors group-hover:text-brasa-200">
+          Bestiario
+        </span>
+        <span class="block text-[0.6rem] uppercase tracking-[0.22em] text-niebla-500">Rise &amp; Sunbreak</span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Navegación principal">
+      {
+        RUTAS.map((ruta) => (
+          <a
+            href={ruta.href}
+            aria-current={esActivo(ruta.href) ? 'page' : undefined}
+            class={[
+              'rounded-full px-3.5 py-2 text-sm transition-colors',
+              esActivo(ruta.href)
+                ? 'bg-brasa-500/12 text-brasa-200'
+                : 'text-niebla-400 hover:bg-noche-850 hover:text-niebla-100',
+            ].join(' ')}
+          >
+            {ruta.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href="/monstruos" class="btn-brasa hidden px-4 py-2 text-xs sm:inline-flex md:hidden">
+        Buscar
+      </a>
+      <details class="group relative md:hidden">
+        <summary
+          class="flex cursor-pointer list-none items-center gap-2 rounded-full border border-noche-700 px-3.5 py-2 text-xs uppercase tracking-[0.16em] text-niebla-300 transition-colors hover:border-brasa-600"
+        >
+          <span class="flex flex-col gap-1" aria-hidden="true">
+            <span class="h-px w-4 bg-current"></span>
+            <span class="h-px w-4 bg-current"></span>
+            <span class="h-px w-4 bg-current"></span>
+          </span>
+          Menú
+        </summary>
+        <nav
+          aria-label="Navegación móvil"
+          class="absolute right-0 top-full z-50 mt-3 w-56 rounded-panel border border-noche-700 bg-noche-900/95 p-2 shadow-bruma backdrop-blur-xl"
+        >
+          {
+            RUTAS.map((ruta) => (
+              <a
+                href={ruta.href}
+                aria-current={esActivo(ruta.href) ? 'page' : undefined}
+                class={[
+                  'block rounded-xl px-3.5 py-2.5 text-sm transition-colors',
+                  esActivo(ruta.href)
+                    ? 'bg-brasa-500/12 text-brasa-200'
+                    : 'text-niebla-300 hover:bg-noche-800',
+                ].join(' ')}
+              >
+                {ruta.label}
+              </a>
+            ))
+          }
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

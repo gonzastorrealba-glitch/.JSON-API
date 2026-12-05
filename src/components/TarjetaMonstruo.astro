@@ -1,0 +1,65 @@
+---
+import { ETIQUETAS_FORMA, ETIQUETAS_TAMANO } from '../lib/datos';
+import type { Monstruo } from '../lib/datos';
+import Sigilo from './Sigilo.astro';
+import InsigniaElemento from './InsigniaElemento.astro';
+import CintaPeligro from './CintaPeligro.astro';
+
+interface Props {
+  monstruo: Monstruo;
+  destacada?: boolean;
+}
+
+const { monstruo, destacada = false } = Astro.props;
+---
+
+<a
+  href={'/monstruos/' + monstruo.id}
+  class="group panel panel-interactiva relative flex flex-col gap-4 overflow-hidden p-5"
+>
+  {
+    destacada && (
+      <span
+        aria-hidden="true"
+        class="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-brasa-400 to-transparent"
+      />
+    )
+  }
+
+  <div class="flex items-start gap-4">
+    <span class="relative grid size-16 shrink-0 place-items-center rounded-2xl border border-noche-700 bg-noche-850/70 text-niebla-500">
+      <Sigilo id={monstruo.id} elementos={monstruo.debilidades} clase="size-14" />
+    </span>
+    <div class="min-w-0 flex-1">
+      <h3 class="font-display text-lg leading-tight text-niebla-100 transition-colors group-hover:text-brasa-200">
+        {monstruo.nombre}
+      </h3>
+      <p class="mt-0.5 break-words text-[0.68rem] uppercase tracking-[0.18em] text-niebla-500">
+        {monstruo.nombreEn}
+      </p>
+      <div class="mt-2.5 flex flex-wrap gap-1.5">
+        <span class="etiqueta border-noche-600 bg-noche-850/70 text-niebla-400">{monstruo.tipo}</span>
+        <span class="etiqueta border-noche-600 bg-noche-850/70 text-niebla-400">
+          {ETIQUETAS_TAMANO[monstruo.tamano]}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-1.5">
+    {monstruo.debilidades.length > 0 ? (
+      monstruo.debilidades.map((elemento) => <InsigniaElemento elemento={elemento} compacta />)
+    ) : (
+      <span class="etiqueta border-noche-700 bg-noche-850/60 text-niebla-500">Sin debilidad elemental</span>
+    )}
+  </div>
+
+  <div class="mt-auto flex items-center justify-between gap-3 border-t border-noche-800 pt-3">
+    <CintaPeligro peligro={monstruo.peligro} />
+    <span class="text-[0.68rem] uppercase tracking-[0.16em] text-niebla-500 transition-colors group-hover:text-brasa-300">
+      {monstruo.variantes.length > 0
+        ? monstruo.variantes.length + (monstruo.variantes.length === 1 ? ' variante' : ' variantes')
+        : ETIQUETAS_FORMA[monstruo.forma]}
+    </span>
+  </div>
+</a>

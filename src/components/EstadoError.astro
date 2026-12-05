@@ -1,0 +1,26 @@
+---
+interface Props {
+  titulo?: string;
+  texto?: string;
+}
+
+const { titulo = 'No se pudo cargar la información', texto } = Astro.props;
+---
+
+<div
+  class="flex flex-col items-center gap-4 rounded-panel border border-brasa-700/60 bg-brasa-900/25 px-6 py-12 text-center"
+  role="alert"
+>
+  <span class="grid size-14 place-items-center rounded-full border border-brasa-700/70 bg-brasa-500/10 text-brasa-300">
+    <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <path d="M12 4.5 21 19H3z" stroke-linejoin="round" />
+      <path d="M12 10v4.2" stroke-linecap="round" />
+      <circle cx="12" cy="16.6" r="0.9" fill="currentColor" stroke="none" />
+    </svg>
+  </span>
+  <div class="space-y-1.5">
+    <h3 class="font-display text-xl text-niebla-100">{titulo}</h3>
+    {texto && <p class="mx-auto max-w-lg text-sm text-niebla-400">{texto}</p>}
+  </div>
+  <slot />
+</div>
