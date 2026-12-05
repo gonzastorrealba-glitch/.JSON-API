@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import TarjetaFamilia from '../../components/TarjetaFamilia.astro';
+import { FAMILIAS } from '../../lib/datos';
+
+const conVariantes = FAMILIAS.filter((familia) => familia.variantes.length > 0).length;
+---
+
+<Base
+  titulo="Linajes y variantes · Bestiario de Cazadores"
+  descripcion="Los 85 linajes de Monster Hunter Rise y Sunbreak con sus formas base, ápices, formas elevadas y especies raras, y la comparativa de debilidades de cada grupo."
+>
+  <section class="mx-auto max-w-7xl px-4 pb-20 pt-12 sm:px-6 lg:px-8 lg:pb-24 lg:pt-16">
+    <header class="max-w-3xl">
+      <p class="rotulo flex items-center gap-3">
+        <span class="h-px w-8 bg-brasa-500/70"></span>
+        Linajes
+      </p>
+      <h1 class="mt-5 font-display text-4xl leading-tight text-niebla-100 sm:text-5xl">
+        {FAMILIAS.length} linajes, {conVariantes} con variantes
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-niebla-400">
+        Cada linaje agrupa la forma base y sus derivadas: ápices, formas elevadas, especies raras y formas
+        especiales. Al abrir un linaje se comparan las debilidades de todas sus formas y las partes del cuerpo
+        que comparten.
+      </p>
+    </header>
+
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <label for="buscar-linaje" class="sr-only">Buscar linaje</label>
+      <input
+        id="buscar-linaje"
+        type="search"
+        class="campo max-w-xs"
+        placeholder="Buscar linaje…"
+        autocomplete="off"
+      />
+      <span id="contador-linajes" class="text-sm text-niebla-500">{FAMILIAS.length} linajes</span>
+    </div>
+
+    <div id="rejilla-linajes" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {FAMILIAS.map((familia) => <TarjetaFamilia familia={familia} />)}
+    </div>
+
+    <p
+      id="sin-linajes"
+      class="mt-6 hidden rounded-panel border border-dashed border-noche-700 px-5 py-8 text-center text-sm text-niebla-500"
+    >
+      Ningun linaje coincide con la búsqueda.
+    </p>
+  </section>
+</Base>
+
+<script>
+  import { iniciarBusquedaLinajes } from '../../scripts/linajes';
+
+  iniciarBusquedaLinajes();
+</script>

@@ -1,0 +1,255 @@
+---
+import Base from '../../layouts/Base.astro';
+import Sigilo from '../../components/Sigilo.astro';
+import InsigniaElemento from '../../components/InsigniaElemento.astro';
+import CintaPeligro from '../../components/CintaPeligro.astro';
+import MigasDePan from '../../components/MigasDePan.astro';
+import EncabezadoSeccion from '../../components/EncabezadoSeccion.astro';
+import { FAMILIAS, FAMILIA_POR_ID, POR_ID, ETIQUETAS_FORMA, ETIQUETAS_JUEGO } from '../../lib/datos';
+
+export function getStaticPaths() {
+  return FAMILIAS.map((familia) => ({
+    params: { familia: familia.id },
+    props: { id: familia.id },
+  }));
+}
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const familia = FAMILIA_POR_ID.get(id)!;
+const miembros = familia.miembros.map((miembro) => POR_ID.get(miembro)!).filter(Boolean);
+const base = familia.base ? POR_ID.get(familia.base) : undefined;
+const variantes = familia.variantes.map((variante) => POR_ID.get(variante)!).filter(Boolean);
+
+const conjuntos = miembros.map((miembro) => new Set(miembro.zonas.map((zona) => zona.parte)));
+const partesComunes = conjuntos.length > 0 ? [...conjuntos[0]].filter((parte) => conjuntos.every((set) => set.has(parte))) : [];
+---
+
+<Base
+  titulo={'Linaje ' + familia.nombre + ' · Bestiario de Cazadores'}
+  descripcion={
+    'Formas del linaje ' +
+    familia.nombre +
+    ': ' +
+    miembros.length +
+    ' variantes con sus debilidades elementales, niveles de peligro y partes del cuerpo compartidas.'
+  }
+>
+  <section class="mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6 lg:px-8 lg:pt-14">
+    <MigasDePan
+      items={[
+        { href: '/', label: 'Portada' },
+        { href: '/familias', label: 'Linajes' },
+        { label: familia.nombre },
+      ]}
+    />
+
+    <header class="mt-8 flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+      <div class="flex items-start gap-5">
+        <span class="shrink-0 text-niebla-500">
+          <Sigilo id={familia.id} elementos={familia.elementos} clase="size-20" />
+        </span>
+        <div>
+          <p class="rotulo">Linaje</p>
+          <h1 class="mt-2 font-display text-4xl leading-tight text-niebla-100 sm:text-5xl">{familia.nombre}</h1>
+          <p class="mt-2 text-sm text-niebla-400">
+            {familia.tipo} · {ETIQUETAS_JUEGO[familia.juego]} · {miembros.length} formas registradas
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            {familia.elementos.map((elemento) => <InsigniaElemento elemento={elemento} />)}
+          </div>
+        </div>
+      </div>
+
+      <dl class="grid shrink-0 grid-cols-3 gap-px overflow-hidden rounded-panel border border-noche-700/70 bg-noche-800">
+        <div class="bg-noche-900/80 px-4 py-3 text-center">
+          <dt class="rotulo text-[0.58rem]">Formas</dt>
+          <dd class="mt-1 font-display text-xl text-niebla-100">{familia.formas.length}</dd>
+        </div>
+        <div class="bg-noche-900/80 px-4 py-3 text-center">
+          <dt class="rotulo text-[0.58rem]">Peligro</dt>
+          <dd class="mt-1 font-display text-xl text-niebla-100">{familia.peligroMax || '—'}</dd>
+        </div>
+        <div class="bg-noche-900/80 px-4 py-3 text-center">
+          <dt class="rotulo text-[0.58rem]">Zonas</dt>
+          <dd class="mt-1 font-display text-xl text-niebla-100">
+            {miembros.reduce((total, miembro) => total + miembro.zonas.length, 0)}
+          </dd>
+        </div>
+      </dl>
+    </header>
+
+    {/* ── Árbol del linaje ─────────────────────────────────────── */}
+    <div class="mt-16">
+      <EncabezadoSeccion
+        indice="Formas"
+        titulo="Estructura del linaje"
+        texto="La forma base y sus derivadas comparten biología; cada variante añade formas de ataque o hitboxes propias."
+      />
+
+      <div class="mt-8 space-y-4">
+        {
+          base && (
+            <article class="panel-ficha relative overflow-hidden p-6">
+              <div aria-hidden="true" class="rejilla-cazador absolute inset-0 opacity-40"></div>
+              <div class="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+                <div class="flex items-center gap-4">
+                  <span class="text-niebla-500">
+                    <Sigilo id={base.id} elementos={base.debilidades} clase="size-16" />
+                  </span>
+                  <div>
+                    <span class="etiqueta border-brasa-700/70 bg-brasa-500/10 text-brasa-300">Forma base</span>
+                    <h3 class="mt-2 font-display text-2xl text-niebla-100">{base.nombre}</h3>
+                    <p class="text-[0.68rem] uppercase tracking-[0.18em] text-niebla-500">{base.nombreEn}</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-4">
+                  <div class="flex flex-wrap gap-1.5">
+                    {base.debilidades.length > 0 ? (
+                      base.debilidades.map((elemento) => <InsigniaElemento elemento={elemento} compacta />)
+                    ) : (
+                      <span class="text-[0.68rem] uppercase tracking-[0.16em] text-niebla-500">
+                        Sin debilidad elemental
+                      </span>
+                    )}
+                  </div>
+                  <CintaPeligro peligro={base.peligro} />
+                  <a href={'/monstruos/' + base.id} class="btn-contorno px-4 py-2 text-xs">
+                    Ver ficha
+                  </a>
+                </div>
+              </div>
+            </article>
+          )
+        }
+
+        {
+          variantes.length > 0 && (
+            <ul class="ml-4 space-y-3 border-l border-noche-700 pl-5 sm:ml-8 sm:pl-8">
+              {variantes.map((variante) => (
+                <li>
+                  <a
+                    href={'/monstruos/' + variante.id}
+                    class="panel panel-interactiva flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between"
+                  >
+                    <span class="flex items-center gap-4">
+                      <span class="text-niebla-500">
+                        <Sigilo id={variante.id} elementos={variante.debilidades} clase="size-12" />
+                      </span>
+                      <span>
+                        <span class="block font-display text-lg text-niebla-100">{variante.nombre}</span>
+                        <span class="mt-0.5 block text-[0.68rem] uppercase tracking-[0.16em] text-niebla-500">
+                          {ETIQUETAS_FORMA[variante.forma]} · {variante.zonas.length} hitboxes
+                        </span>
+                      </span>
+                    </span>
+
+                    <span class="flex flex-wrap items-center gap-3">
+                      <span class="flex flex-wrap gap-1.5">
+                        {variante.debilidades.map((elemento) => (
+                          <InsigniaElemento elemento={elemento} compacta />
+                        ))}
+                      </span>
+                      <CintaPeligro peligro={variante.peligro} />
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+    </div>
+
+    {/* ── Comparativa ──────────────────────────────────────────── */}
+    <div class="mt-16">
+      <EncabezadoSeccion
+        indice="Comparativa"
+        titulo="Debilidades de cada forma"
+        texto="Comparativa elemental por forma del linaje."
+      />
+
+      <div class="mt-8 overflow-x-auto rounded-panel border border-noche-700/70">
+        <table class="tabla-datos">
+          <caption class="sr-only">Debilidades elementales por forma del linaje</caption>
+          <thead>
+            <tr>
+              <th scope="col">Forma</th>
+              <th scope="col">Tipo</th>
+              <th scope="col">Peligro</th>
+              <th scope="col">Debilidades</th>
+              <th scope="col" class="text-right">Hitboxes</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              miembros.map((miembro) => (
+                <tr class="transition-colors hover:bg-noche-850/50">
+                  <th scope="row" class="celda-fuerte border-b border-noche-800/80 px-3 py-3">
+                    <a class="transition-colors hover:text-brasa-300" href={'/monstruos/' + miembro.id}>
+                      {miembro.nombre}
+                    </a>
+                    <span class="mt-0.5 block text-[0.64rem] uppercase tracking-[0.14em] text-niebla-600">
+                      {ETIQUETAS_FORMA[miembro.forma]}
+                    </span>
+                  </th>
+                  <td class="border-b border-noche-800/80 px-3 py-3 text-niebla-400">{miembro.tipo}</td>
+                  <td class="border-b border-noche-800/80 px-3 py-3 font-mono text-niebla-300">
+                    {miembro.peligro ?? '—'}
+                  </td>
+                  <td class="border-b border-noche-800/80 px-3 py-3">
+                    <span class="flex flex-wrap gap-1.5">
+                      {miembro.debilidades.length > 0 ? (
+                        miembro.debilidades.map((elemento) => (
+                          <InsigniaElemento elemento={elemento} compacta />
+                        ))
+                      ) : (
+                        <span class="text-xs text-niebla-600">sin debilidad elemental</span>
+                      )}
+                    </span>
+                  </td>
+                  <td class="border-b border-noche-800/80 px-3 py-3 text-right font-mono text-niebla-400">
+                    {miembro.zonas.length}
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    {/* ── Partes compartidas ───────────────────────────────────── */}
+    {
+      partesComunes.length > 0 && (
+        <div class="mt-16">
+          <EncabezadoSeccion
+            indice="Partes"
+            titulo="Partes del cuerpo compartidas"
+            texto="Zonas que aparecen en todas las formas del linaje, con el elemento más eficaz en cada una."
+          />
+
+          <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {partesComunes.slice(0, 12).map((parte) => {
+              const elemento = base?.elementoPorParte?.[parte] ?? null;
+              return (
+                <li class="panel flex items-center justify-between gap-3 px-5 py-3.5">
+                  <span class="truncate text-sm text-niebla-200">{parte}</span>
+                  {elemento ? (
+                    <InsigniaElemento elemento={elemento} compacta />
+                  ) : (
+                    <span class="text-[0.66rem] uppercase tracking-[0.14em] text-niebla-600">sin elemento</span>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )
+    }
+  </section>
+</Base>
