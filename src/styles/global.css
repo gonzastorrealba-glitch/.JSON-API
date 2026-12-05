@@ -1,0 +1,363 @@
+/* =====================================================================
+   Bestiario de Cazadores — hoja de estilos única
+   Tailwind CSS v4.3 en configuración nativa:
+   · @import "tailwindcss"  → motor sin configuración de Tailwind v3
+   · @theme                  → tokens de diseño (colores, tipografías, motion)
+   · @utility / @custom-variant → utilidades propias con soporte de variantes
+   No hay CSS inline en las plantillas ni hojas redundantes: todo el sistema
+   visual vive aquí y se consume con clases de utilidad.
+   ===================================================================== */
+
+@import "tailwindcss";
+
+@theme {
+  /* ── Tipografía ───────────────────────────────────────────────── */
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, monospace;
+
+  /* ── Superficies (obsidiana) ───────────────────────────────────── */
+  --color-noche-950: oklch(12.4% 0.012 265);
+  --color-noche-925: oklch(14.2% 0.013 265);
+  --color-noche-900: oklch(16.5% 0.015 265);
+  --color-noche-850: oklch(19.5% 0.017 265);
+  --color-noche-800: oklch(23.5% 0.019 265);
+  --color-noche-700: oklch(29.5% 0.021 265);
+  --color-noche-600: oklch(37% 0.023 265);
+  --color-noche-500: oklch(46% 0.024 265);
+
+  /* ── Texto (niebla) ────────────────────────────────────────────── */
+  --color-niebla-50: oklch(98% 0.004 265);
+  --color-niebla-100: oklch(94% 0.006 265);
+  --color-niebla-200: oklch(88% 0.008 265);
+  --color-niebla-300: oklch(80% 0.012 265);
+  --color-niebla-400: oklch(70% 0.016 265);
+  --color-niebla-500: oklch(58% 0.019 265);
+  --color-niebla-600: oklch(47% 0.02 265);
+
+  /* ── Acento principal (brasa) ──────────────────────────────────── */
+  --color-brasa-200: oklch(90% 0.08 70);
+  --color-brasa-300: oklch(85% 0.11 62);
+  --color-brasa-400: oklch(79% 0.15 52);
+  --color-brasa-500: oklch(71% 0.18 43);
+  --color-brasa-600: oklch(62% 0.19 37);
+  --color-brasa-700: oklch(49% 0.16 33);
+  --color-brasa-800: oklch(37% 0.12 30);
+  --color-brasa-900: oklch(26% 0.08 28);
+
+  /* ── Elementos (paleta del juego) ──────────────────────────────── */
+  --color-fuego: oklch(66% 0.2 35);
+  --color-fuego-suave: oklch(66% 0.2 35 / 0.16);
+  --color-agua: oklch(64% 0.15 242);
+  --color-agua-suave: oklch(64% 0.15 242 / 0.16);
+  --color-hielo: oklch(82% 0.12 205);
+  --color-hielo-suave: oklch(82% 0.12 205 / 0.16);
+  --color-rayo: oklch(85% 0.16 96);
+  --color-rayo-suave: oklch(85% 0.16 96 / 0.16);
+  --color-dragon: oklch(64% 0.17 305);
+  --color-dragon-suave: oklch(64% 0.17 305 / 0.16);
+  --color-jade: oklch(74% 0.13 165);
+  --color-jade-suave: oklch(74% 0.13 165 / 0.16);
+
+  /* ── Forma y profundidad ───────────────────────────────────────── */
+  --radius-panel: 1.125rem;
+  --radius-ficha: 1.75rem;
+  --shadow-bruma: 0 32px 70px -34px oklch(0% 0 0 / 0.85);
+  --shadow-fogon: 0 0 0 1px oklch(71% 0.18 43 / 0.25), 0 18px 44px -22px oklch(71% 0.18 43 / 0.55);
+
+  /* ── Movimiento ────────────────────────────────────────────────── */
+  --animate-brasa: brasa 5s ease-in-out infinite;
+  --animate-giro-lento: giro-lento 34s linear infinite;
+  --animate-aparece: aparece 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-barrido: barrido 7s linear infinite;
+  --animate-pulso-foco: pulso-foco 2.6s ease-in-out infinite;
+  --animate-subir: subir 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes brasa {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate3d(0, -12px, 0) scale(1.04);
+  }
+}
+
+@keyframes giro-lento {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes aparece {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes barrido {
+  0% {
+    transform: translateY(-120%);
+  }
+  100% {
+    transform: translateY(320%);
+  }
+}
+
+@keyframes pulso-foco {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── Variante propia: hover + focus-visible (accesible por defecto) ── */
+@custom-variant hocus (&:hover, &:focus-visible);
+
+/* ── Utilidades propias ──────────────────────────────────────────── */
+@utility borde-brasa {
+  border: 1px solid color-mix(in oklab, var(--color-brasa-500) 42%, transparent);
+}
+
+@utility anillo-brasa {
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-brasa-400) 55%, transparent),
+    0 0 26px -6px color-mix(in oklab, var(--color-brasa-500) 60%, transparent);
+}
+
+@utility texto-metalico {
+  background: linear-gradient(
+    120deg,
+    var(--color-niebla-50) 0%,
+    var(--color-brasa-300) 42%,
+    var(--color-brasa-600) 78%,
+    var(--color-niebla-100) 100%
+  );
+  background-clip: text;
+  color: transparent;
+}
+
+@utility rejilla-cazador {
+  background-image:
+    linear-gradient(to right, oklch(100% 0 0 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(100% 0 0 / 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@utility ancho-dato {
+  width: var(--ancho);
+}
+
+@utility grano {
+  background-image: radial-gradient(
+    oklch(100% 0 0 / 0.045) 0.5px,
+    transparent 0.5px
+  );
+  background-size: 3px 3px;
+}
+
+/* ── Base ─────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-noche-950 font-sans text-niebla-300 antialiased;
+    background-image:
+      radial-gradient(70rem 40rem at 12% -12%, oklch(71% 0.18 43 / 0.13), transparent 62%),
+      radial-gradient(60rem 38rem at 92% 6%, oklch(64% 0.17 305 / 0.12), transparent 60%),
+      radial-gradient(80rem 50rem at 50% 110%, oklch(74% 0.13 165 / 0.08), transparent 65%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background-color: var(--color-brasa-500);
+    color: var(--color-noche-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brasa-400);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-niebla-100;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Respeta la preferencia de movimiento reducido */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ── Componentes ──────────────────────────────────────────────────── */
+/* Nota: en Tailwind v4 `@apply` solo admite utilidades nativas, por eso las
+   clases que comparten base se declaran en una misma lista de selectores. */
+@layer components {
+  .panel {
+    @apply rounded-panel border border-noche-700/70 bg-noche-900/70 backdrop-blur-sm;
+  }
+
+  .panel-ficha {
+    @apply rounded-ficha border border-noche-700/60 bg-noche-900/80;
+    box-shadow: var(--shadow-bruma);
+  }
+
+  .panel-interactiva {
+    @apply transition duration-300 ease-out;
+  }
+
+  .panel-interactiva:hover {
+    @apply -translate-y-1 border-brasa-600/60;
+    box-shadow: var(--shadow-fogon);
+  }
+
+  .btn,
+  .btn-brasa,
+  .btn-contorno,
+  .btn-fantasma {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium
+      tracking-wide transition duration-200 select-none;
+  }
+
+  .btn-brasa {
+    @apply bg-brasa-500 text-noche-950 hover:bg-brasa-400 active:translate-y-px;
+  }
+
+  .btn-contorno {
+    @apply border border-noche-600 text-niebla-200 hover:border-brasa-500 hover:text-brasa-300;
+  }
+
+  .btn-fantasma {
+    @apply text-niebla-400 hover:bg-noche-800 hover:text-niebla-100;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-noche-700 bg-noche-850/80 px-3 py-1
+      text-xs font-medium text-niebla-300 transition;
+  }
+
+  .chip-activo {
+    @apply border-brasa-500/70 bg-brasa-500/12 text-brasa-200;
+  }
+
+  .etiqueta {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[0.68rem] font-semibold
+      uppercase tracking-[0.14em];
+  }
+
+  .rotulo {
+    @apply text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-niebla-500;
+  }
+
+  .enlace-brasa {
+    @apply relative inline-flex items-center gap-1.5 text-brasa-300 transition-colors hover:text-brasa-200;
+  }
+
+  .enlace-brasa::after {
+    content: "";
+    @apply absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-current transition-transform
+      duration-300;
+  }
+
+  .enlace-brasa:hover::after,
+  .enlace-brasa:focus-visible::after {
+    @apply scale-x-100;
+  }
+
+  .campo {
+    @apply w-full rounded-xl border border-noche-700 bg-noche-925/90 px-4 py-2.5 text-sm text-niebla-100
+      placeholder:text-niebla-600 transition focus:border-brasa-500 focus:outline-none;
+  }
+
+  .campo-etiqueta {
+    @apply mb-2 block text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-niebla-500;
+  }
+
+  .tabla-datos {
+    @apply w-full border-collapse text-left text-sm;
+  }
+
+  .tabla-datos th {
+    @apply border-b border-noche-700 px-3 py-2.5 text-[0.66rem] font-semibold uppercase tracking-[0.16em]
+      text-niebla-500;
+  }
+
+  .tabla-datos td {
+    @apply border-b border-noche-800/80 px-3 py-2.5 text-niebla-300;
+  }
+
+  .celda-fuerte {
+    @apply font-semibold text-niebla-100;
+  }
+}
+
+/* ── Transiciones de vista nativas (sin dependencias) ─────────────── */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: 160ms ease both vt-salida;
+}
+
+::view-transition-new(root) {
+  animation: 320ms cubic-bezier(0.22, 1, 0.36, 1) both vt-entrada;
+}
+
+@keyframes vt-salida {
+  to {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes vt-entrada {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+}
