@@ -1,0 +1,30 @@
+# dependencias
+node_modules/
+
+# build de Astro
+dist/
+.astro/
+.output/
+
+# logs
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# entorno
+.env
+.env.*
+!.env.example
+
+# sistema / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
