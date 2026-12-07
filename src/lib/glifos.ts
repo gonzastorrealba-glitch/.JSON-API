@@ -76,3 +76,12 @@ export const SELLO_ELEMENTO: Record<string, { relleno: string; trazo: string; gl
   rayo: { relleno: 'fill-rayo/12', trazo: 'stroke-rayo', glifo: 'text-rayo' },
   'dragón': { relleno: 'fill-dragon/12', trazo: 'stroke-dragon', glifo: 'text-dragon' },
 };
+
+/** Fondo radial de la ilustración, teñido según la debilidad elemental. */
+export const CLASE_FONDO: Record<string, string> = {
+  fuego: 'fondo-ilustracion elemento-fuego',
+  agua: 'fondo-ilustracion elemento-agua',
+  hielo: 'fondo-ilustracion elemento-hielo',
+  rayo: 'fondo-ilustracion elemento-rayo',
+  'dragón': 'fondo-ilustracion elemento-dragon',
+};

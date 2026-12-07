@@ -53,5 +53,19 @@ const url = Astro.url.href;
     </main>
 
     <PieDePagina />
+
+    <script>
+      // Si un icono oficial no carga, se retira y queda el emblema procedural.
+      document.addEventListener(
+        'error',
+        (evento) => {
+          const objetivo = evento.target;
+          if (objetivo instanceof HTMLImageElement && 'ilustracion' in objetivo.dataset) {
+            objetivo.remove();
+          }
+        },
+        true,
+      );
+    </script>
   </body>
 </html>

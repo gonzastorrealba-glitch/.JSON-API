@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Sigilo from '../../components/Sigilo.astro';
+import Ilustracion from '../../components/Ilustracion.astro';
+import { CLASE_FONDO } from '../../lib/glifos';
 import InsigniaElemento from '../../components/InsigniaElemento.astro';
 import CintaPeligro from '../../components/CintaPeligro.astro';
 import MigasDePan from '../../components/MigasDePan.astro';
@@ -49,8 +50,20 @@ const partesComunes = conjuntos.length > 0 ? [...conjuntos[0]].filter((parte) =>
 
     <header class="mt-8 flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
       <div class="flex items-start gap-5">
-        <span class="shrink-0 text-niebla-500">
-          <Sigilo id={familia.id} elementos={familia.elementos} clase="size-20" />
+        <span
+          class={[
+            'relative grid size-20 shrink-0 place-items-center overflow-hidden rounded-2xl border border-noche-700',
+            CLASE_FONDO[base?.debilidades[0] ?? ''] ?? 'fondo-ilustracion',
+          ].join(' ')}
+        >
+          <Ilustracion
+            id={familia.id}
+            imagen={base?.imagen ?? null}
+            elementos={familia.elementos}
+            clase="absolute inset-0 size-full p-2"
+            alt={'Icono oficial de ' + familia.nombre}
+            prioridad
+          />
         </span>
         <div>
           <p class="rotulo">Linaje</p>
@@ -97,8 +110,19 @@ const partesComunes = conjuntos.length > 0 ? [...conjuntos[0]].filter((parte) =>
               <div aria-hidden="true" class="rejilla-cazador absolute inset-0 opacity-40"></div>
               <div class="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                 <div class="flex items-center gap-4">
-                  <span class="text-niebla-500">
-                    <Sigilo id={base.id} elementos={base.debilidades} clase="size-16" />
+                  <span
+                    class={[
+                      'relative grid size-16 shrink-0 place-items-center overflow-hidden rounded-xl border border-noche-700',
+                      CLASE_FONDO[base.debilidades[0] ?? ''] ?? 'fondo-ilustracion',
+                    ].join(' ')}
+                  >
+                    <Ilustracion
+                      id={base.id}
+                      imagen={base.imagen}
+                      elementos={base.debilidades}
+                      clase="absolute inset-0 size-full p-1.5"
+                      alt={'Icono oficial de ' + base.nombre}
+                    />
                   </span>
                   <div>
                     <span class="etiqueta border-brasa-700/70 bg-brasa-500/10 text-brasa-300">Forma base</span>
@@ -137,8 +161,19 @@ const partesComunes = conjuntos.length > 0 ? [...conjuntos[0]].filter((parte) =>
                     class="panel panel-interactiva flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <span class="flex items-center gap-4">
-                      <span class="text-niebla-500">
-                        <Sigilo id={variante.id} elementos={variante.debilidades} clase="size-12" />
+                      <span
+                        class={[
+                          'relative grid size-12 shrink-0 place-items-center overflow-hidden rounded-lg border border-noche-700',
+                          CLASE_FONDO[variante.debilidades[0] ?? ''] ?? 'fondo-ilustracion',
+                        ].join(' ')}
+                      >
+                        <Ilustracion
+                          id={variante.id}
+                          imagen={variante.imagen}
+                          elementos={variante.debilidades}
+                          clase="absolute inset-0 size-full p-1"
+                          alt={'Icono oficial de ' + variante.nombre}
+                        />
                       </span>
                       <span>
                         <span class="block font-display text-lg text-niebla-100">{variante.nombre}</span>

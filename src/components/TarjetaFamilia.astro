@@ -1,6 +1,8 @@
 ---
 import type { Familia } from '../lib/datos';
-import Sigilo from './Sigilo.astro';
+import { POR_ID } from '../lib/datos';
+import { CLASE_FONDO } from '../lib/glifos';
+import Ilustracion from './Ilustracion.astro';
 import InsigniaElemento from './InsigniaElemento.astro';
 
 interface Props {
@@ -8,48 +10,54 @@ interface Props {
 }
 
 const { familia } = Astro.props;
+const base = familia.base ? POR_ID.get(familia.base) : undefined;
+const fondo = CLASE_FONDO[base?.debilidades[0] ?? ''] ?? 'fondo-ilustracion';
 ---
 
-<a
-  href={'/familias/' + familia.id}
-  data-nombre={familia.nombre
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()}
-  class="group panel panel-interactiva flex flex-col gap-4 p-5"
->
-  <div class="flex items-center gap-3">
-    <span class="grid size-12 shrink-0 place-items-center rounded-xl border border-noche-700 bg-noche-850/70 text-niebla-500">
-      <Sigilo id={familia.id} elementos={familia.elementos} clase="size-10" />
-    </span>
-    <div class="min-w-0">
+<a href={'/familias/' + familia.id} class="group panel panel-interactiva flex flex-col overflow-hidden">
+  <div class={['relative aspect-4/3 overflow-hidden border-b border-noche-800', fondo].join(' ')}>
+    <Ilustracion
+      id={familia.id}
+      imagen={base?.imagen ?? null}
+      elementos={familia.elementos}
+      clase="absolute inset-0 size-full p-6"
+      alt={'Icono oficial de ' + familia.nombre}
+    />
+  </div>
+
+  <div class="flex flex-1 flex-col gap-4 p-5">
+    <div class="flex items-center justify-between gap-3">
       <h3 class="truncate font-display text-base text-niebla-100 transition-colors group-hover:text-brasa-200">
         {familia.nombre}
       </h3>
-      <p class="truncate text-[0.68rem] uppercase tracking-[0.16em] text-niebla-500">{familia.tipo}</p>
+      <span class="etiqueta border-noche-600 bg-noche-850/70 text-niebla-400">
+        {familia.variantes.length + 1} formas
+      </span>
     </div>
-  </div>
 
-  <dl class="grid grid-cols-3 gap-2 text-center">
-    <div class="rounded-lg border border-noche-800 bg-noche-925/60 py-2">
-      <dt class="rotulo text-[0.6rem]">Formas</dt>
-      <dd class="font-display text-lg text-niebla-100">{familia.formas.length}</dd>
-    </div>
-    <div class="rounded-lg border border-noche-800 bg-noche-925/60 py-2">
-      <dt class="rotulo text-[0.6rem]">Peligro</dt>
-      <dd class="font-display text-lg text-niebla-100">{familia.peligroMax || '—'}</dd>
-    </div>
-    <div class="rounded-lg border border-noche-800 bg-noche-925/60 py-2">
-      <dt class="rotulo text-[0.6rem]">Juego</dt>
-      <dd class="font-display text-lg text-niebla-100">{familia.juego === 'rise' ? 'R' : 'S'}</dd>
-    </div>
-  </dl>
+    <p class="text-[0.68rem] uppercase tracking-[0.16em] text-niebla-500">{familia.tipo}</p>
 
-  <div class="mt-auto flex flex-wrap items-center gap-1.5">
-    {familia.elementos.length > 0 ? (
-      familia.elementos.map((elemento) => <InsigniaElemento elemento={elemento} compacta />)
-    ) : (
-      <span class="text-[0.68rem] uppercase tracking-[0.16em] text-niebla-500">Sin elementos</span>
-    )}
+    <div class="flex flex-wrap items-center gap-1.5">
+      {familia.elementos.length > 0 ? (
+        familia.elementos.map((elemento) => <InsigniaElemento elemento={elemento} compacta />)
+      ) : (
+        <span class="text-[0.68rem] uppercase tracking-[0.16em] text-niebla-500">Sin elementos</span>
+      )}
+    </div>
+
+    <dl class="mt-auto grid grid-cols-3 gap-2 border-t border-noche-800 pt-3 text-center">
+      <div>
+        <dt class="rotulo text-[0.58rem]">Peligro</dt>
+        <dd class="mt-0.5 font-display text-lg text-niebla-100">{familia.peligroMax || '—'}</dd>
+      </div>
+      <div>
+        <dt class="rotulo text-[0.58rem]">Juego</dt>
+        <dd class="mt-0.5 font-display text-lg text-niebla-100">{familia.juego === 'rise' ? 'R' : 'S'}</dd>
+      </div>
+      <div>
+        <dt class="rotulo text-[0.58rem]">Elementos</dt>
+        <dd class="mt-0.5 font-display text-lg text-niebla-100">{familia.elementos.length}</dd>
+      </div>
+    </dl>
   </div>
 </a>

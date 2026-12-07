@@ -165,6 +165,34 @@
   background-size: 56px 56px;
 }
 
+@utility fondo-ilustracion {
+  background-image: radial-gradient(
+    115% 85% at 50% 8%,
+    color-mix(in oklab, var(--color-elemento, var(--color-brasa-500)) 26%, transparent),
+    transparent 68%
+  );
+}
+
+@utility elemento-fuego {
+  --color-elemento: var(--color-fuego);
+}
+
+@utility elemento-agua {
+  --color-elemento: var(--color-agua);
+}
+
+@utility elemento-hielo {
+  --color-elemento: var(--color-hielo);
+}
+
+@utility elemento-rayo {
+  --color-elemento: var(--color-rayo);
+}
+
+@utility elemento-dragon {
+  --color-elemento: var(--color-dragon);
+}
+
 @utility ancho-dato {
   width: var(--ancho);
 }

@@ -7,9 +7,17 @@
  * catalogo sigue siendo legible.
  */
 
-import { GLIFOS, INSIGNIA_ELEMENTO, NOMBRES_ELEMENTO as NOMBRES, TEXTO_ELEMENTO } from '../lib/glifos';
+import { CLASE_FONDO, GLIFOS, INSIGNIA_ELEMENTO, NOMBRES_ELEMENTO as NOMBRES, TEXTO_ELEMENTO } from '../lib/glifos';
 
 type Elemento = 'fuego' | 'agua' | 'hielo' | 'rayo' | 'dragón';
+
+interface ImagenMonstruo {
+  ruta: string;
+  origen: string;
+  ancho: number;
+  alto: number;
+  bytes: number;
+}
 
 interface MonstruoResumen {
   id: string;
@@ -24,6 +32,7 @@ interface MonstruoResumen {
   debilidades: Elemento[];
   variantes: number;
   zonas: number;
+  imagen: ImagenMonstruo | null;
 }
 
 interface RespuestaCatalogo {
@@ -168,7 +177,9 @@ export function iniciarCatalogo(): void {
     const elemento = monstruo.debilidades[0];
     const color = INSIGNIA_ELEMENTO[elemento] ?? 'border-noche-600 bg-noche-800 text-niebla-300';
     const glifo = GLIFOS[elemento] ?? GLIFOS.fuego;
+    const fondo = CLASE_FONDO[elemento] ?? 'fondo-ilustracion';
     const nivel = monstruo.peligro ?? 0;
+
     const pips = Array.from({ length: 10 }, (_, indice) => {
       const activo = indice < nivel;
       const tono = !activo
@@ -198,36 +209,54 @@ export function iniciarCatalogo(): void {
           .join('')
       : '<span class="etiqueta border-noche-700 bg-noche-850/60 text-niebla-500">Sin debilidad elemental</span>';
 
+    const ilustracion = monstruo.imagen
+      ? '<img src="' +
+        escapar(monstruo.imagen.ruta) +
+        '" alt="" width="' +
+        monstruo.imagen.ancho +
+        '" height="' +
+        monstruo.imagen.alto +
+        '" loading="lazy" decoding="async" data-ilustracion class="absolute inset-0 size-full object-contain p-7 drop-shadow-[0_12px_20px_rgba(0,0,0,0.5)]" />'
+      : '<svg viewBox="0 0 120 120" class="absolute inset-0 size-full p-8 opacity-40" fill="none" aria-hidden="true">' +
+        '<circle cx="60" cy="60" r="50" stroke="currentColor" stroke-width="1" opacity="0.3" stroke-dasharray="2 7"/>' +
+        '<circle cx="60" cy="60" r="38" stroke="currentColor" stroke-width="1.4" opacity="0.45"/>' +
+        '<path d="' +
+        glifo +
+        '" transform="translate(43 43) scale(1.42)" fill="currentColor" class="' +
+        (TEXTO_ELEMENTO[elemento] ?? 'text-brasa-400') +
+        '" opacity="0.9"/></svg>';
+
+    const variantes =
+      monstruo.variantes > 0
+        ? monstruo.variantes +
+          (monstruo.variantes === 1 ? ' variante' : ' variantes')
+        : monstruo.juego === 'rise'
+          ? 'Rise'
+          : 'Sunbreak';
+
     return (
       '<a href="/monstruos/' +
       escapar(monstruo.id) +
-      '" class="group panel panel-interactiva relative flex flex-col gap-4 overflow-hidden p-5">' +
-      '<div class="flex items-start gap-4">' +
-      '<span class="relative contenedor size-16 shrink-0 place-items-center rounded-2xl border border-noche-700 bg-noche-850/70 text-niebla-500">' +
-      '<svg viewBox="0 0 120 120" class="size-14" fill="none" aria-hidden="true">' +
-      '<circle cx="60" cy="60" r="50" stroke="currentColor" stroke-width="1" opacity="0.25" stroke-dasharray="2 7"/>' +
-      '<circle cx="60" cy="60" r="38" stroke="currentColor" stroke-width="1.4" opacity="0.4"/>' +
-      '<path d="' +
-      glifo +
-      '" transform="translate(43 43) scale(1.42)" fill="currentColor" class="' +
-      (TEXTO_ELEMENTO[elemento] ?? 'text-brasa-400') +
-      '" opacity="0.9"/>' +
-      '</svg></span>' +
-      '<div class="min-w-0 flex-1">' +
-      '<h3 class="font-display text-lg leading-tight text-niebla-100 transition-colors group-hover:text-brasa-200">' +
+      '" class="group panel panel-interactiva relative flex flex-col overflow-hidden">' +
+      '<div class="relative aspect-square overflow-hidden border-b border-noche-800 ' +
+      fondo +
+      '">' +
+      ilustracion +
+      '</div>' +
+      '<div class="flex flex-1 flex-col gap-3 p-5">' +
+      '<div><h3 class="font-display text-lg leading-tight text-niebla-100 transition-colors group-hover:text-brasa-200">' +
       escapar(monstruo.nombre) +
       '</h3>' +
       '<p class="mt-0.5 break-words text-[0.68rem] uppercase tracking-[0.18em] text-niebla-500">' +
       escapar(monstruo.nombreEn) +
-      '</p>' +
-      '<div class="mt-2.5 flex flex-wrap gap-1.5">' +
+      '</p></div>' +
+      '<div class="flex flex-wrap gap-1.5">' +
       '<span class="etiqueta border-noche-600 bg-noche-850/70 text-niebla-400">' +
       escapar(monstruo.tipo) +
       '</span>' +
       '<span class="etiqueta border-noche-600 bg-noche-850/70 text-niebla-400">' +
       (monstruo.tamano === 'grande' ? 'Grande' : 'Pequeño') +
-      '</span>' +
-      '</div></div></div>' +
+      '</span></div>' +
       '<div class="flex flex-wrap items-center gap-1.5">' +
       insignias +
       '</div>' +
@@ -238,10 +267,8 @@ export function iniciarCatalogo(): void {
       (monstruo.peligro ? 'PEL ' + String(monstruo.peligro).padStart(2, '0') : 'SIN NIVEL') +
       '</span></div>' +
       '<span class="text-[0.68rem] uppercase tracking-[0.16em] text-niebla-500 transition-colors group-hover:text-brasa-300">' +
-      (monstruo.variantes > 0
-        ? monstruo.variantes + (monstruo.variantes === 1 ? ' variante' : ' variantes')
-        : escapar(monstruo.forma)) +
-      '</span></div></a>'
+      variantes +
+      '</span></div></div></a>'
     );
   }
 

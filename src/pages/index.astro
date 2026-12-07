@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Sigilo from '../components/Sigilo.astro';
+import Ilustracion from '../components/Ilustracion.astro';
 import InsigniaElemento from '../components/InsigniaElemento.astro';
 import CintaPeligro from '../components/CintaPeligro.astro';
 import EncabezadoSeccion from '../components/EncabezadoSeccion.astro';
@@ -17,10 +17,13 @@ import {
   ETIQUETAS_JUEGO,
   ETIQUETAS_FORMA,
 } from '../lib/datos';
-import { FONDO_ELEMENTO, GLIFOS, NOMBRES_ELEMENTO, TEXTO_ELEMENTO } from '../lib/glifos';
+import { CLASE_FONDO, FONDO_ELEMENTO, GLIFOS, NOMBRES_ELEMENTO, TEXTO_ELEMENTO } from '../lib/glifos';
 
-const destacado =
-  [...MONSTRUOS].sort((a, b) => (b.peligro ?? -1) - (a.peligro ?? -1) || a.nombre.localeCompare(b.nombre, 'es'))[0]!;
+const destacados = [...MONSTRUOS].sort(
+  (a, b) => (b.peligro ?? -1) - (a.peligro ?? -1) || a.nombre.localeCompare(b.nombre, 'es'),
+);
+// La ficha de campo muestra una criatura con icono oficial disponible.
+const destacado = destacados.find((monstruo) => monstruo.imagen) ?? destacados[0]!;
 
 const amenazas = [...MONSTRUOS]
   .filter((monstruo) => (monstruo.peligro ?? 0) >= 9)
@@ -116,8 +119,20 @@ const totalElementos = MONSTRUOS.length;
               </div>
 
               <div class="mt-7 flex flex-col items-center gap-5 text-center sm:flex-row sm:text-left">
-                <span class="text-niebla-500">
-                  <Sigilo id={destacado.id} elementos={destacado.debilidades} clase="size-28 sm:size-32" />
+                <span
+                  class={[
+                    'relative grid size-32 shrink-0 place-items-center overflow-hidden rounded-2xl border border-noche-700 sm:size-40',
+                    CLASE_FONDO[destacado.debilidades[0] ?? ''] ?? 'fondo-ilustracion',
+                  ].join(' ')}
+                >
+                  <Ilustracion
+                    id={destacado.id}
+                    imagen={destacado.imagen}
+                    elementos={destacado.debilidades}
+                    clase="absolute inset-0 size-full p-3"
+                    alt={'Icono oficial de ' + destacado.nombre}
+                    prioridad
+                  />
                 </span>
                 <div class="min-w-0">
                   <h2 class="font-display text-3xl leading-tight text-niebla-100">{destacado.nombre}</h2>

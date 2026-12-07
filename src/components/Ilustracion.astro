@@ -1,0 +1,41 @@
+---
+/**
+ * Ilustración de la criatura.
+ *
+ * Usa el icono oficial cuando existe y, mientras se descarga o si la imagen
+ * falla, muestra el emblema procedural: es a la vez marcador de carga y estado
+ * de respaldo, así que nunca hay un hueco vacío ni un icono roto.
+ */
+import Sigilo from './Sigilo.astro';
+import type { Elemento, ImagenMonstruo } from '../lib/datos';
+
+interface Props {
+  id: string;
+  imagen?: ImagenMonstruo | null;
+  elementos?: Elemento[];
+  clase?: string;
+  alt?: string;
+  prioridad?: boolean;
+}
+
+const { id, imagen = null, elementos = [], clase = '', alt, prioridad = false } = Astro.props;
+---
+
+<span class={['relative grid place-items-center', clase].join(' ')}>
+  <Sigilo id={id} elementos={elementos} clase="absolute inset-0 size-full opacity-40" />
+  {
+    imagen && (
+      <img
+        src={imagen.ruta}
+        alt={alt ?? ''}
+        width={imagen.ancho}
+        height={imagen.alto}
+        loading={prioridad ? 'eager' : 'lazy'}
+        decoding="async"
+        fetchpriority={prioridad ? 'high' : 'auto'}
+        data-ilustracion
+        class="absolute inset-0 size-full object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.5)]"
+      />
+    )
+  }
+</span>

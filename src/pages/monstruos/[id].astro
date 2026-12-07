@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Sigilo from '../../components/Sigilo.astro';
+import Ilustracion from '../../components/Ilustracion.astro';
+import { CLASE_FONDO } from '../../lib/glifos';
 import InsigniaElemento from '../../components/InsigniaElemento.astro';
 import CintaPeligro from '../../components/CintaPeligro.astro';
 import TablaHitbox from '../../components/TablaHitbox.astro';
@@ -36,6 +37,7 @@ const posicion = MONSTRUOS.findIndex((item) => item.id === id);
 const anterior = MONSTRUOS[(posicion - 1 + MONSTRUOS.length) % MONSTRUOS.length]!;
 const siguiente = MONSTRUOS[(posicion + 1) % MONSTRUOS.length]!;
 const fases = [...new Set(monstruo.zonas.map((zona) => String(zona.fase)))];
+const fondo = CLASE_FONDO[monstruo.debilidades[0] ?? ''] ?? 'fondo-ilustracion';
 ---
 
 <Base
@@ -63,8 +65,20 @@ const fases = [...new Set(monstruo.zonas.map((zona) => String(zona.fase)))];
       {/* ── Identidad ───────────────────────────────────────────── */}
       <div class="min-w-0 lg:col-span-5">
         <div class="flex min-w-0 items-start gap-5">
-          <span class="shrink-0 text-niebla-500">
-            <Sigilo id={monstruo.id} elementos={monstruo.debilidades} clase="size-24 sm:size-28" />
+          <span
+            class={[
+              'relative grid size-28 shrink-0 place-items-center overflow-hidden rounded-2xl border border-noche-700 sm:size-36',
+              fondo,
+            ].join(' ')}
+          >
+            <Ilustracion
+              id={monstruo.id}
+              imagen={monstruo.imagen}
+              elementos={monstruo.debilidades}
+              clase="absolute inset-0 size-full p-3"
+              alt={'Icono oficial de ' + monstruo.nombre}
+              prioridad
+            />
           </span>
           <div class="min-w-0">
             <h1 class="font-display text-4xl leading-[1.05] text-niebla-100 sm:text-5xl">{monstruo.nombre}</h1>
