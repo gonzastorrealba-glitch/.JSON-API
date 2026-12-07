@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "type": "module",
   "private": false,
-  "description": "Bestiario interactivo de Monster Hunter Rise y Sunbreak — Astro + Tailwind CSS v4.3 sobre un catálogo de 112 monstruos.",
+  "description": "Bestiario interactivo de Monster Hunter Rise y Sunbreak \u2014 Astro + Tailwind CSS v4.3 sobre un cat\u00e1logo de 112 monstruos.",
   "license": "MIT",
   "keywords": [
     "astro",
@@ -18,7 +18,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "api": "python3 api.py --port 8000"
+    "api": "python3 api.py --port 8000",
+    "imagenes": "node scripts/procesar-imagenes.mjs"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",
@@ -29,6 +30,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
+    "sharp": "^0.35.6",
     "typescript": "^5.9.2"
   },
   "engines": {

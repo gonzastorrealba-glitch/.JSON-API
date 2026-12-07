@@ -28,3 +28,7 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+
+# originales de las imagenes (169 MB): se procesan a WebP con
+# npm run imagenes y solo se versiona el resultado
+imagenes/png/
