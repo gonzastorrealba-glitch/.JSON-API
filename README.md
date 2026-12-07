@@ -21,6 +21,7 @@ catálogo de datos abiertos `monstruos.json` que también consume la API local e
 | **Consumo de API propia** | `/api/catalogo.json` y `/api/monstruos/{id}.json` generados en build y consumidos en vivo por el navegador |
 | **Estados de carga, vacío y error** | Catálogo con esqueleto de carga, estado vacío con filtros activos y estado de error con reintento; ficha con confirmación contra la API |
 | **Filtros cruzados** | Búsqueda + elemento + tipo + tamaño + juego + forma + orden, combinables y reflejados en la URL |
+| **Iconos oficiales** | 68 criaturas con icono oficial en WebP de 512 px (2,2 MB); las 44 restantes usan el emblema procedural como respaldo |
 | **Diseño 2026** | Tokens `@theme` de Tailwind v4.3 en `oklch()`, tipografía display Bricolage Grotesque + Geist Variable autoalojadas, micro-interacciones y emblemas SVG procedurales |
 | **Responsive mobile-first** | Verificado en 360 px, 768 px y 1440 px: cero desbordamiento horizontal en las 8 rutas principales |
 
@@ -36,6 +37,7 @@ npm run dev       # servidor de desarrollo en http://localhost:4321
 npm run build     # genera el sitio estático en dist/
 npm run preview   # sirve dist/ localmente
 npm run check     # verificación de tipos (astro check)
+npm run imagenes  # regenera los iconos WebP desde los PNG originales
 npm run api       # API local en Python en http://127.0.0.1:8000
 ```
 
@@ -50,7 +52,11 @@ npm run api       # API local en Python en http://127.0.0.1:8000
 ├── api.py                    API local en Python (servicio original, opcional)
 ├── monstruos.json            Catálogo de 112 criaturas — fuente única de verdad
 ├── astro.config.mjs          Astro + plugin oficial de Tailwind v4.3
+├── imagenes/
+│   ├── mapeo.json          Correspondencia entre archivo PNG e identificador
+│   └── png/                Originales de 10.000 x 10.000 px (no versionados)
 ├── public/
+│   ├── monstruos/          68 iconos en WebP con canal alfa
 │   ├── favicon.svg
 │   └── og-cover.svg
 └── src/
@@ -71,6 +77,7 @@ npm run api       # API local en Python en http://127.0.0.1:8000
     │   ├── guia/                 Documentación y API
     │   ├── 404.astro
     │   └── api/                  Endpoints JSON (build)
+    ├── data/imagenes.json   Manifiesto de imágenes (generado)
     ├── scripts/             Interactividad del navegador (TypeScript)
     └── styles/global.css    Sistema de diseño Tailwind v4.3 (@theme)
 ```
@@ -103,8 +110,20 @@ La web y la API nunca muestran datos distintos: ambas leen el mismo `monstruos.j
 
 | Ruta | Devuelve |
 | --- | --- |
-| `GET /api/catalogo.json` | Catálogo completo con tipo, forma, linaje, peligro y debilidades |
-| `GET /api/monstruos/{id}.json` | Ficha completa: zonas, fases, valores elementales y linaje |
+| `GET /api/catalogo.json` | Catálogo completo con tipo, forma, linaje, peligro, debilidades e icono oficial |
+| `GET /api/monstruos/{id}.json` | Ficha completa: zonas, fases, valores elementales, linaje e imagen |
+
+Cada criatura expone su icono en el campo `imagen` (`null` si no tiene):
+
+```json
+"imagen": {
+  "ruta": "/monstruos/rathalos.webp",
+  "origen": "MHRise-Rathalos_Icon.png",
+  "ancho": 512,
+  "alto": 512,
+  "bytes": 39516
+}
+```
 
 ```bash
 curl https://<dominio>/api/catalogo.json
@@ -145,8 +164,11 @@ Las clases de componente (`.panel`, `.btn-brasa`, `.chip`, `.campo`…) viven en
 **No hay CSS inline** en las plantillas: los únicos estilos en línea son la variable `--ancho` de las barras
 de datos, cuyo valor depende de la información y no puede declararse como clase.
 
-Cada criatura tiene un **emblema SVG procedural** generado a partir de su identificador: no hay imágenes
-externas, así que no existen recursos rotos ni peticiones a terceros.
+Cada criatura tiene un **emblema SVG procedural** generado a partir de su identificador. Cuando existe icono
+oficial se muestra el WebP (512 px, canal alfa) y el emblema queda detrás como estado de carga y como
+respaldo si la imagen falla: nunca hay un hueco vacío ni un icono roto, y no se depende de ningún servidor
+externo. Los PNG originales de 10.000 x 10.000 px (169 MB) no se versionan; `npm run imagenes` los reduce
+y regenera `src/data/imagenes.json`, que es lo que consume el sitio.
 
 ---
 
