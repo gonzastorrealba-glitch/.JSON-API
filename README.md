@@ -29,17 +29,34 @@ catálogo de datos abiertos `monstruos.json` que también consume la API local e
 
 ## 2. Puesta en marcha
 
-Requisitos: **Node.js ≥ 22.23.4** y **Python 3.10+** (solo para la API local opcional).
+Requisitos: **Bun ≥ 1.4** o **Node.js ≥ 22.23.4**, y **Python 3.10+** (solo para la API local opcional).
+
+### Con Bun (recomendado)
 
 ```bash
-npm install       # instala dependencias
-npm run dev       # servidor de desarrollo en http://localhost:4321
-npm run build     # genera el sitio estático en dist/
-npm run preview   # sirve dist/ localmente
-npm run check     # verificación de tipos (astro check)
-npm run imagenes  # regenera los iconos WebP desde los PNG originales
-npm run api       # API local en Python en http://127.0.0.1:8000
+bun install       # instala dependencias a partir de bun.lock
+bun run dev       # servidor de desarrollo en http://localhost:4321
+bun run build     # genera el sitio estático en dist/
+bun run preview   # sirve dist/ localmente
+bun run check     # verificación de tipos (bunx astro check)
+bun run imagenes  # regenera los iconos WebP desde los PNG originales
+bun run api       # API local en Python en http://127.0.0.1:8000
 ```
+
+### Con npm
+
+```bash
+npm install       # instala dependencias a partir de package-lock.json
+npm run dev
+npm run build
+npm run preview
+npm run check
+npm run imagenes
+npm run api
+```
+
+El proyecto es idéntico con ambos gestores: `bun.lock` y `package-lock.json` se mantienen en sincronía y el
+despliegue en GitHub Pages usa `npm ci`, que no requiere instalar Bun en el runner.
 
 > No hace falta ningún servicio externo: el catálogo se compila desde `monstruos.json` y los endpoints
 > JSON se generan en el mismo build.
