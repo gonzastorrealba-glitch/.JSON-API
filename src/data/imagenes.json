@@ -1,0 +1,478 @@
+{
+  "daimyo-ermitauro": {
+    "ruta": "/monstruos/daimyo-ermitauro.webp",
+    "origen": "MHRS-Daimyo_Hermitaur_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 37894
+  },
+  "somnacanth-aurora": {
+    "ruta": "/monstruos/somnacanth-aurora.webp",
+    "origen": "MHRS-Aurora_Somnacanth_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 30864
+  },
+  "astalos": {
+    "ruta": "/monstruos/astalos.webp",
+    "origen": "MHRS-Astalos_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 38088
+  },
+  "bishaten-sanguina": {
+    "ruta": "/monstruos/bishaten-sanguina.webp",
+    "origen": "MHRS-Blood_Orange_Bishaten_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 30682
+  },
+  "espinas": {
+    "ruta": "/monstruos/espinas.webp",
+    "origen": "MHRS-Espinas_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 39704
+  },
+  "gaismagorm": {
+    "ruta": "/monstruos/gaismagorm.webp",
+    "origen": "MHRS-Gaismagorm_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 46906
+  },
+  "garangolm": {
+    "ruta": "/monstruos/garangolm.webp",
+    "origen": "MHRS-Garangolm_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 38158
+  },
+  "rajang-furioso": {
+    "ruta": "/monstruos/rajang-furioso.webp",
+    "origen": "MHRS-Furious_Rajang_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 34818
+  },
+  "gore-magala": {
+    "ruta": "/monstruos/gore-magala.webp",
+    "origen": "MHRS-Gore_Magala_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 30252
+  },
+  "rathian-dorada": {
+    "ruta": "/monstruos/rathian-dorada.webp",
+    "origen": "MHRS-Gold_Rathian_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 31348
+  },
+  "nargacuga-lunar": {
+    "ruta": "/monstruos/nargacuga-lunar.webp",
+    "origen": "MHRS-Lucent_Nargacuga_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 35918
+  },
+  "lunagaron": {
+    "ruta": "/monstruos/lunagaron.webp",
+    "origen": "MHRS-Lunagaron_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 37412
+  },
+  "rakna-kadaki-pira": {
+    "ruta": "/monstruos/rakna-kadaki-pira.webp",
+    "origen": "MHRS-Pyre_Rakna-Kadaki_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 39684
+  },
+  "magnamalo-infame": {
+    "ruta": "/monstruos/magnamalo-infame.webp",
+    "origen": "MHRS-Scorned_Magnamalo_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 44622
+  },
+  "almudron-magma": {
+    "ruta": "/monstruos/almudron-magma.webp",
+    "origen": "MHRS-Magma_Almudron_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 35476
+  },
+  "bazelgeuse-magma": {
+    "ruta": "/monstruos/bazelgeuse-magma.webp",
+    "origen": "MHRS-Seething_Bazelgeuse_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 27716
+  },
+  "shogun-ceanatauro": {
+    "ruta": "/monstruos/shogun-ceanatauro.webp",
+    "origen": "MHRS-Shogun_Ceanataur_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 26328
+  },
+  "rathalos-plateado": {
+    "ruta": "/monstruos/rathalos-plateado.webp",
+    "origen": "MHRS-Silver_Rathalos_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 30968
+  },
+  "malzeno": {
+    "ruta": "/monstruos/malzeno.webp",
+    "origen": "MHR_Malzeno_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 38378
+  },
+  "mizutsune": {
+    "ruta": "/monstruos/mizutsune.webp",
+    "origen": "MHR_Mizutsune_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 35630
+  },
+  "narwa-del-trueno": {
+    "ruta": "/monstruos/narwa-del-trueno.webp",
+    "origen": "MHR_Narwa.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 45584
+  },
+  "rakna-kadaki": {
+    "ruta": "/monstruos/rakna-kadaki.webp",
+    "origen": "MHR_Rakna_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 36358
+  },
+  "seregios": {
+    "ruta": "/monstruos/seregios.webp",
+    "origen": "MHR_Seregios_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 43234
+  },
+  "shagaru-magala": {
+    "ruta": "/monstruos/shagaru-magala.webp",
+    "origen": "MHR_Shagaru_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 38220
+  },
+  "aknosom": {
+    "ruta": "/monstruos/aknosom.webp",
+    "origen": "MHRise-Aknosom_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 27390
+  },
+  "almudron": {
+    "ruta": "/monstruos/almudron.webp",
+    "origen": "MHRise-Almudron_Icon_VEC.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 31096
+  },
+  "anjanath": {
+    "ruta": "/monstruos/anjanath.webp",
+    "origen": "MHRise-Anjanath_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 38240
+  },
+  "arzuros-apex": {
+    "ruta": "/monstruos/arzuros-apex.webp",
+    "origen": "MHRise-Apex_Arzuros_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 27106
+  },
+  "diablos-apex": {
+    "ruta": "/monstruos/diablos-apex.webp",
+    "origen": "MHRise-Apex_Diablos_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 38092
+  },
+  "mizutsune-apex": {
+    "ruta": "/monstruos/mizutsune-apex.webp",
+    "origen": "MHRise-Apex_Mizutsune_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 32362
+  },
+  "rathalos-apex": {
+    "ruta": "/monstruos/rathalos-apex.webp",
+    "origen": "MHRise-Apex_Rathalos_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 37168
+  },
+  "rathian-apex": {
+    "ruta": "/monstruos/rathian-apex.webp",
+    "origen": "MHRise-Apex_Rathian_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 33724
+  },
+  "arzuros": {
+    "ruta": "/monstruos/arzuros.webp",
+    "origen": "MHRise-Arzuros_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 28492
+  },
+  "zinogre-apex": {
+    "ruta": "/monstruos/zinogre-apex.webp",
+    "origen": "MHRise-Apex_Zinogre_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 41552
+  },
+  "barioth": {
+    "ruta": "/monstruos/barioth.webp",
+    "origen": "MHRise-Barioth_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 34430
+  },
+  "barroth": {
+    "ruta": "/monstruos/barroth.webp",
+    "origen": "MHRise-Barroth_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 31606
+  },
+  "bazelgeuse": {
+    "ruta": "/monstruos/bazelgeuse.webp",
+    "origen": "MHRise-Bazelgeuse_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 27644
+  },
+  "basarios": {
+    "ruta": "/monstruos/basarios.webp",
+    "origen": "MHRise-Basarios_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 16488
+  },
+  "chameleos": {
+    "ruta": "/monstruos/chameleos.webp",
+    "origen": "MHRise-Chameleos_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 28900
+  },
+  "bishaten": {
+    "ruta": "/monstruos/bishaten.webp",
+    "origen": "MHRise-Bishaten_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 30328
+  },
+  "diablos": {
+    "ruta": "/monstruos/diablos.webp",
+    "origen": "MHRise-Diablos_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 38220
+  },
+  "goss-harag": {
+    "ruta": "/monstruos/goss-harag.webp",
+    "origen": "MHRise-Goss_Harag_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 30522
+  },
+  "valstrax-carmesi": {
+    "ruta": "/monstruos/valstrax-carmesi.webp",
+    "origen": "MHRise-Crimson_Glow_Valstrax_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 40424
+  },
+  "gran-baggi": {
+    "ruta": "/monstruos/gran-baggi.webp",
+    "origen": "MHRise-Great_Baggi_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 30918
+  },
+  "gran-izuchi": {
+    "ruta": "/monstruos/gran-izuchi.webp",
+    "origen": "MHRise-Great_Izuchi_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 34196
+  },
+  "jyuratodus": {
+    "ruta": "/monstruos/jyuratodus.webp",
+    "origen": "MHRise-Jyuratodus_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 27766
+  },
+  "gran-wroggi": {
+    "ruta": "/monstruos/gran-wroggi.webp",
+    "origen": "MHRise-Great_Wroggi_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 25096
+  },
+  "khezu": {
+    "ruta": "/monstruos/khezu.webp",
+    "origen": "MHRise-Khezu_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 23238
+  },
+  "kulu-ya-ku": {
+    "ruta": "/monstruos/kulu-ya-ku.webp",
+    "origen": "MHRise-Kulu-Ya-Ku_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 34546
+  },
+  "kushala-daora": {
+    "ruta": "/monstruos/kushala-daora.webp",
+    "origen": "MHRise-Kushala_Daora_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 32334
+  },
+  "lagombi": {
+    "ruta": "/monstruos/lagombi.webp",
+    "origen": "MHRise-Lagombi_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 24478
+  },
+  "magnamalo": {
+    "ruta": "/monstruos/magnamalo.webp",
+    "origen": "MHRise-Magnamalo_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 42162
+  },
+  "nargacuga": {
+    "ruta": "/monstruos/nargacuga.webp",
+    "origen": "MHRise-Nargacuga_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 33632
+  },
+  "narwa-la-creadora": {
+    "ruta": "/monstruos/narwa-la-creadora.webp",
+    "origen": "MHRise-Narwa_the_Allmother_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 37828
+  },
+  "rajang": {
+    "ruta": "/monstruos/rajang.webp",
+    "origen": "MHRise-Rajang_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 26720
+  },
+  "rathian": {
+    "ruta": "/monstruos/rathian.webp",
+    "origen": "MHRise-Rathian_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 32182
+  },
+  "pukei-pukei": {
+    "ruta": "/monstruos/pukei-pukei.webp",
+    "origen": "MHRise-Pukei-Pukei_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 39200
+  },
+  "rathalos": {
+    "ruta": "/monstruos/rathalos.webp",
+    "origen": "MHRise-Rathalos_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 39516
+  },
+  "ludroth-real": {
+    "ruta": "/monstruos/ludroth-real.webp",
+    "origen": "MHRise-Royal_Ludroth_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 35102
+  },
+  "somnacanth": {
+    "ruta": "/monstruos/somnacanth.webp",
+    "origen": "MHRise-Somnacanth_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 29502
+  },
+  "teostra": {
+    "ruta": "/monstruos/teostra.webp",
+    "origen": "MHRise-Teostra_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 37614
+  },
+  "tetranadon": {
+    "ruta": "/monstruos/tetranadon.webp",
+    "origen": "MHRise-Tetranadon_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 31266
+  },
+  "tigrex": {
+    "ruta": "/monstruos/tigrex.webp",
+    "origen": "MHRise-Tigrex_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 40248
+  },
+  "tobi-kadachi": {
+    "ruta": "/monstruos/tobi-kadachi.webp",
+    "origen": "MHRise-Tobi-Kadachi_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 36450
+  },
+  "mizutsune-morado": {
+    "ruta": "/monstruos/mizutsune-morado.webp",
+    "origen": "VioletMizuIcon.png",
+    "ancho": 455,
+    "alto": 512,
+    "bytes": 36788
+  },
+  "volvidon": {
+    "ruta": "/monstruos/volvidon.webp",
+    "origen": "MHRise-Volvidon_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 29952
+  },
+  "ibushi-del-viento": {
+    "ruta": "/monstruos/ibushi-del-viento.webp",
+    "origen": "MHRise-Wind_Serpent_Ibushi_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 50350
+  },
+  "zinogre": {
+    "ruta": "/monstruos/zinogre.webp",
+    "origen": "MHRise-Zinogre_Icon.png",
+    "ancho": 512,
+    "alto": 512,
+    "bytes": 47146
+  }
+}

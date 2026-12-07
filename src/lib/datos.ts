@@ -8,6 +8,7 @@
  */
 
 import crudos from '../../monstruos.json';
+import imagenes from '../data/imagenes.json';
 
 /* ──────────────────────────────────────────────────────────────
  * Tipos
@@ -60,6 +61,15 @@ export const DESCRIPCIONES_FORMA: Record<Forma, string> = {
   forma_especial: 'Forma exclusiva con mecánicas particulares.',
 };
 
+/** Icono oficial de la criatura, procesado a WebP por el pipeline de imágenes. */
+export interface ImagenMonstruo {
+  ruta: string;
+  origen: string;
+  ancho: number;
+  alto: number;
+  bytes: number;
+}
+
 export interface Zona {
   zona_id: number;
   parte: string;
@@ -97,6 +107,8 @@ export interface Monstruo {
   elementoPorParte: Record<string, Elemento | null>;
   /** Identificadores de las variantes que comparten linaje. */
   variantes: string[];
+  /** Icono oficial disponible; null cuando la criatura no tiene imagen. */
+  imagen: ImagenMonstruo | null;
   /** Elementos más frecuentes en el linaje completo. */
   debilidadesFamilia: Elemento[];
 }
@@ -251,6 +263,7 @@ function construirMonstruos(fichas: FichaCruda[]): Monstruo[] {
         debilidades: calcularDebilidades(ficha.zonas ?? []),
         elementoPorParte: calcularElementoPorParte(ficha.zonas ?? []),
         variantes: variantes.map((variante) => variante.id),
+        imagen: IMAGENES[ficha.id] ?? null,
         debilidadesFamilia: [...debilidadesFamilia],
       } satisfies Monstruo;
     })
@@ -264,6 +277,7 @@ const CRUDO = crudos as unknown as {
 };
 
 const FICHAS = CRUDO.monstruos;
+const IMAGENES = imagenes as unknown as Record<string, ImagenMonstruo>;
 export const VERSION_JUEGO = CRUDO.version_del_juego;
 export const FUENTES = CRUDO.fuentes;
 
@@ -488,6 +502,7 @@ export interface ResumenMonstruo {
   debilidades: Elemento[];
   variantes: number;
   zonas: number;
+  imagen: ImagenMonstruo | null;
 }
 
 export function resumenMonstruo(monstruo: Monstruo): ResumenMonstruo {
@@ -504,6 +519,7 @@ export function resumenMonstruo(monstruo: Monstruo): ResumenMonstruo {
     debilidades: monstruo.debilidades,
     variantes: monstruo.variantes.length,
     zonas: monstruo.zonas.length,
+    imagen: monstruo.imagen,
   };
 }
 
